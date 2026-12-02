@@ -106,6 +106,24 @@ ngrok http 5173
 
 `vite.config.ts` incluye `allowedHosts: true` en `server` y `preview` para permitir el dominio del túnel. Cada inicio del plan gratuito de ngrok puede cambiar el dominio y, como `localStorage` depende del origen, los datos de un dominio no aparecen en otro: exporte un respaldo JSON desde **Configuración → Datos y respaldo** y vuelva a importarlo si cambia de URL.
 
+### GitHub Pages
+
+El sitio público se publica automáticamente con el workflow `.github/workflows/deploy.yml` en:
+
+**https://kayzencjs.github.io/oymsupportletter/**
+
+Para publicarlo manualmente:
+
+```bash
+npm run build:pages
+```
+
+`build:pages` usa `vite build --mode github`, que aplica la base `/oymsupportletter/` para que los assets carguen bajo la ruta del proyecto. El build normal (`npm run build`) mantiene la base `/` para uso local y ngrok.
+
+En el repositorio, active **Settings → Pages → Build and deployment → Source: GitHub Actions**. Cada `push` a `main` dispara el deploy.
+
+> Nota: `localStorage` depende del origen. Los datos creados en `localhost`, ngrok y GitHub Pages son independientes; use **Configuración → Datos y respaldo** para exportar/importar un respaldo entre ellos.
+
 ## Verificación funcional
 
 - Los dos tipos de solicitud generan cuerpo y documento A4.

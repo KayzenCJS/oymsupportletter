@@ -1,7 +1,9 @@
 import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  // GitHub Pages sirve el sitio en https://kayzencjs.github.io/oymsupportletter/
+  base: mode === 'github' ? '/oymsupportletter/' : '/',
   plugins: [react()],
   server: {
     port: 5173,
@@ -18,4 +20,4 @@ export default defineConfig({
     port: 5173,
     allowedHosts: true,
   },
-})
+}))
