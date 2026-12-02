@@ -1,0 +1,389 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #161e32;
+  color: #ffffff;
+  font-family: 'Raleway', system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(249, 177, 122, 0.35);
+  color: #fff;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* ---------- Scrollbars ---------- */
+.scroll-slim {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(103, 111, 157, 0.55) transparent;
+}
+.scroll-slim::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.scroll-slim::-webkit-scrollbar-track {
+  background: transparent;
+}
+.scroll-slim::-webkit-scrollbar-thumb {
+  background: rgba(103, 111, 157, 0.45);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll-slim::-webkit-scrollbar-thumb:hover {
+  background: rgba(103, 111, 157, 0.75);
+  background-clip: content-box;
+}
+
+/* ---------- App surfaces ---------- */
+.app-bg {
+  background:
+    radial-gradient(1100px 700px at 82% -10%, rgba(103, 111, 157, 0.22), transparent 60%),
+    radial-gradient(800px 500px at 0% 110%, rgba(249, 177, 122, 0.07), transparent 60%),
+    #161e32;
+}
+
+.preview-canvas {
+  background-color: #101728;
+  background-image:
+    radial-gradient(circle at 50% 0%, rgba(103, 111, 157, 0.2), transparent 55%),
+    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+  background-size:
+    auto,
+    22px 22px;
+}
+
+.glass-panel {
+  background: linear-gradient(180deg, rgba(34, 44, 70, 0.72), rgba(27, 36, 56, 0.82));
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+}
+
+.field-input {
+  width: 100%;
+  height: 2.5rem;
+  border-radius: 0.75rem;
+  border: 1px solid rgba(103, 111, 157, 0.22);
+  background: rgba(66, 71, 105, 0.25);
+  padding: 0 0.875rem;
+  font-size: 13px;
+  color: #fff;
+  outline: none;
+  transition: all 0.2s ease;
+}
+.field-input::placeholder {
+  color: rgba(167, 173, 207, 0.45);
+}
+.field-input:focus {
+  border-color: rgba(249, 177, 122, 0.7);
+  background: rgba(66, 71, 105, 0.35);
+  box-shadow: 0 0 0 3px rgba(249, 177, 122, 0.12);
+}
+.field-input.has-error {
+  border-color: rgba(248, 113, 113, 0.65);
+  box-shadow: 0 0 0 3px rgba(248, 113, 113, 0.1);
+}
+
+input[type='date'] {
+  color-scheme: dark;
+}
+input[type='date']::-webkit-calendar-picker-indicator {
+  opacity: 0.55;
+  cursor: pointer;
+}
+
+/* ---------- Letter document (always light) ---------- */
+.letter-doc {
+  width: 210mm;
+  min-height: 297mm;
+  padding: 18mm 21mm 16mm;
+  background: #ffffff;
+  color: #101010;
+  font-family: Tahoma, Verdana, 'Segoe UI', sans-serif;
+  font-size: 11.4pt;
+  line-height: 1.42;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.letter-doc-header {
+  text-align: center;
+  font-size: 17.5pt;
+  font-weight: 700;
+  letter-spacing: 0.005em;
+  line-height: 1.2;
+  color: #0a0a0a;
+}
+
+.letter-doc-contact {
+  margin-top: 2mm;
+  text-align: center;
+  font-size: 7.8pt;
+  line-height: 1.35;
+  color: #444;
+}
+
+.letter-doc-meta {
+  margin-top: 10mm;
+  font-size: 10.8pt;
+  line-height: 1.42;
+}
+
+.letter-doc-code {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.letter-doc-recipient {
+  margin-top: 7mm;
+  font-size: 10.8pt;
+  line-height: 1.45;
+}
+
+.letter-doc-greeting {
+  margin-bottom: 0.8mm;
+}
+
+.letter-doc-recipient-name {
+  font-weight: 600;
+}
+
+.letter-doc-institution {
+  font-weight: 600;
+}
+
+.letter-doc-despacho {
+  margin-top: 0.4mm;
+  letter-spacing: 0.01em;
+}
+
+.letter-doc-extra {
+  margin-top: 1.4mm;
+}
+
+.letter-doc-label {
+  font-weight: 600;
+}
+
+.letter-doc-memo {
+  margin-top: 7mm;
+  display: grid;
+  grid-template-columns: 21mm 1fr;
+  column-gap: 4mm;
+  row-gap: 1.4mm;
+  font-size: 10.8pt;
+  line-height: 1.42;
+}
+
+.letter-doc-memo-label {
+  font-weight: 700;
+}
+
+.letter-doc-memo-value {
+  min-width: 0;
+}
+
+.letter-doc-memo-value > div {
+  min-height: 1.2em;
+}
+
+.letter-doc-memo-subject {
+  font-weight: 700;
+}
+
+.letter-doc-subject {
+  margin-top: 5.5mm;
+  font-size: 11.2pt;
+  font-weight: 700;
+}
+
+.letter-doc-body {
+  margin-top: 4.5mm;
+  text-align: justify;
+  text-justify: inter-word;
+}
+
+.letter-doc-body p {
+  margin: 0 0 3.4mm;
+}
+
+.letter-doc-body p:last-child {
+  margin-bottom: 0;
+}
+
+.letter-doc-students {
+  margin-top: 4mm;
+  font-size: 10.4pt;
+}
+
+.letter-doc-students-title {
+  font-weight: 700;
+  margin-bottom: 1.2mm;
+}
+
+.letter-doc-student-row {
+  display: grid;
+  grid-template-columns: 6mm minmax(0, 1fr) 31mm;
+  column-gap: 2mm;
+  align-items: baseline;
+  padding: 0.55mm 0;
+  line-height: 1.35;
+}
+
+.letter-doc-student-index {
+  color: #222;
+}
+
+.letter-doc-student-name {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.letter-doc-student-matricula {
+  text-align: right;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+}
+
+.letter-doc-legal {
+  margin-top: 4mm;
+  font-size: 10.2pt;
+  text-align: justify;
+  line-height: 1.4;
+}
+
+.letter-doc-signature-zone {
+  margin-top: 12mm;
+  page-break-inside: avoid;
+  break-inside: avoid;
+}
+
+.letter-doc-atentamente {
+  margin-bottom: 9mm;
+}
+
+.letter-doc-signatures {
+  display: flex;
+  justify-content: space-between;
+  gap: 12mm;
+}
+
+.letter-doc-signatures.single {
+  justify-content: center;
+}
+
+.letter-doc-signatures.single .letter-doc-signature {
+  max-width: 82mm;
+}
+
+.letter-doc-signature {
+  flex: 1;
+  min-width: 0;
+  text-align: center;
+}
+
+.letter-doc-signature-line {
+  border-top: 1px solid #111;
+  margin-bottom: 1.6mm;
+}
+
+.letter-doc-signature-name {
+  font-size: 10.3pt;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.letter-doc-signature-position {
+  font-size: 9.6pt;
+  line-height: 1.3;
+  margin-top: 0.4mm;
+}
+
+.letter-doc-signature-meta {
+  font-size: 9pt;
+  line-height: 1.3;
+  color: #222;
+  margin-top: 0.3mm;
+}
+
+.letter-doc-placeholder {
+  color: #9a9a9a;
+  font-weight: 400;
+}
+
+.letter-doc-empty-body {
+  color: #9a9a9a;
+}
+
+/* ---------- Print ---------- */
+#print-root {
+  display: none;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  #app-shell {
+    display: none !important;
+  }
+
+  #print-root {
+    display: block !important;
+  }
+
+  #print-root .letter-doc {
+    width: 210mm !important;
+    min-height: 297mm !important;
+    margin: 0 !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .letter-doc-signature-zone {
+    break-inside: avoid;
+  }
+}
+
+@media (max-width: 1023px) {
+  .letter-doc {
+    font-size: 11.4pt;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
